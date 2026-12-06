@@ -11,5 +11,6 @@ void run_config_tests(void);
 void run_controller_tests(void);
 void run_feeding_tests(void);
 void run_filter_monitor_tests(void);
+void run_care_tests(void);
 
 #endif
