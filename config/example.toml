@@ -1,0 +1,32 @@
+# EXAMPLE PROFILE - the numbers below are placeholders for testing the software.
+# They are NOT care advice for any species. When the animal is chosen, replace
+# them with values from a reliable care source (vet, breeder, species care sheet).
+
+[profile]
+name = "example"
+note = "Placeholder values. Not care advice."
+
+[temperature]
+target_low_c = 26.0      # heater turns on below this
+target_high_c = 30.0     # heater turns off above this
+hard_min_c = 20.0        # critical alert at or below
+hard_max_c = 33.0        # critical alert at or above, heater forced off
+plausible_min_c = 0.0    # readings outside 0..60 = broken sensor
+plausible_max_c = 60.0
+
+[humidity]
+target_low_pct = 60.0
+target_high_pct = 80.0
+
+[feeding]
+times = ["09:00", "18:00"]
+portions = 1
+grace_minutes = 30       # a slot missed by more than this is skipped, not fed late
+
+[filter]
+enabled = true           # set false for a terrarium
+min_flow_lph = 100.0
+no_flow_alert_after_s = 120
+
+[sensors]
+max_age_s = 60           # a reading older than this counts as a fault
