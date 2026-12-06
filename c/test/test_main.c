@@ -23,6 +23,7 @@ int main(int argc, char **argv)
     run_config_tests();
     run_controller_tests();
     run_feeding_tests();
+    run_filter_monitor_tests();
     failures = UNITY_END();
 
     if (failures == 0) {

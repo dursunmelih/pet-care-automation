@@ -10,5 +10,6 @@ void run_fmt_tests(void);
 void run_config_tests(void);
 void run_controller_tests(void);
 void run_feeding_tests(void);
+void run_filter_monitor_tests(void);
 
 #endif
