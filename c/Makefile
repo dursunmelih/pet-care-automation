@@ -49,7 +49,7 @@ test: $(TEST_BIN)
 $(TEST_BIN): $(TEST_OBJ) $(UNITY_OBJ) $(CORE_OBJ)
 	$(CC) $(ALL_CFLAGS) -o $@ $^ $(LDLIBS)
 
-$(BUILD)/test/%.o: ALL_CFLAGS += -Itest -Itest/vendor/unity -DUNITY_INCLUDE_DOUBLE
+$(BUILD)/test/%.o: ALL_CFLAGS += -Isrc -Iprofiles -Itest -Itest/vendor/unity -DUNITY_INCLUDE_DOUBLE
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)

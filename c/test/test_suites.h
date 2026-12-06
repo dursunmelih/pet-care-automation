@@ -6,4 +6,7 @@
 /* Folder for files written by tests (CSV logs, CLI output). Set by main(). */
 extern const char *pc_test_tmp_dir;
 
+void run_fmt_tests(void);
+void run_config_tests(void);
+
 #endif
