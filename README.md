@@ -26,7 +26,10 @@ Everything that will change once a decision is made is tagged in the code:
 
 List them all with `git grep -n "TODO("`.
 
-## Quick start
+## Quick start (Python reference implementation)
+
+The Python code in `src/petcare/` is the reference implementation. The C
+port (see [C core](#c-core-port-in-progress)) must behave the same way.
 
 Requires Python 3.11+.
 
@@ -52,7 +55,42 @@ python -m petcare simulate --hours 24 --log logs/sim.csv
 Fault kinds: `temp_sensor_dead`, `humidity_sensor_dead`, `heater_stuck_on`,
 `filter_clogged`. The command exits with code 1 if a critical alert was raised.
 
+## C core (port in progress)
+
+`c/` holds a C99 port of the control core, written to run later on a
+microcontroller (ESP32, called from Arduino C++ or ESP-IDF). It has no
+dynamic memory, no stdio and no global state; hardware is reached only
+through callbacks in `c/include/petcare/hal.h`. The Python code stays as
+the reference until the C version is verified.
+
+Requires gcc and GNU make (Linux), or MinGW gcc in Git Bash on Windows
+(use `mingw32-make` if `make` is missing).
+
+```bash
+make -C c test                          # build and run the C tests (Unity)
+make -C c sim                           # build the C simulator
+./c/build/petcare_sim simulate --hours 24
+./c/build/petcare_sim simulate --hours 8 --fault heater_stuck_on@2 --log logs/sim-c.csv
+bash c/tools/parity.sh                  # Python and C simulators must agree
+```
+
+The C simulator takes the same options and prints the same summary with the
+same exit codes as `python -m petcare simulate`. Instead of `--config` it
+uses the compiled-in profile `c/profiles/profile_example.h` (same
+placeholder values as `config/example.toml`, not care advice).
+
+| Path | Purpose |
+|---|---|
+| `c/include/petcare/` | Public headers: `hal.h` (Sensor/Switch/Feeder callbacks), `config.h`, `controller.h`, `alerts.h`, `feeding.h`, `filter_monitor.h`, `care.h` |
+| `c/src/` | The core (portable C99, runs on the device) |
+| `c/profiles/profile_example.h` | Example habitat profile as a C initializer |
+| `c/sim/` | Host-only simulator, fault injection, CSV log, CLI |
+| `c/test/` | Unity tests, a port of `tests/` plus C-only checks; Unity is vendored (MIT) |
+| `c/tools/parity.sh` | Runs both simulators and compares output and CSV logs |
+
 ## Layout
+
+Python reference implementation:
 
 | Path | Purpose |
 |---|---|
