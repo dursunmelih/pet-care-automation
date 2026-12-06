@@ -42,20 +42,21 @@ Teknik notlar:
 - Buzzer 3,3V ile zayıf ötebilir; gerekirse NPN transistörle sürülür.
 - ESP32-C3'te GPIO sayısı sınırlıdır; bu sensör seti için yeterli.
 
-## Aşama 2–3: Terrarium ve güvenli ısıtma
+## Aşama 2–3: Isıtma ve güvenlik
 
-TODO(species): Tür onaylanınca (öneri: corn snake) listeyi kesinleştir.
+Kapsam yalnızca elektrik/elektronik parçalar (karar #17). Terrarium, zemin,
+saklanma yerleri, su kabı ve dekor bu listenin ve projenin dışında.
+Terrariumdan beklenen tek şey: ısıtıcının konduğu **tel üst kapak** ve
+**kilitli kapı**.
 
 | Parça | Neden | Fiyat (TL) | Kaynak |
 |---|---|---|---|
-| Terrarium 120×60×60 (ya da 120×60×45), kilitli ön kapı, tel üst kapak | Yetişkin corn snake/ball python için kaynakların önerdiği minimum | Yeni: 34.000–47.000. **Önce ikinci el aranacak.** | [ozelyem](https://www.ozelyem.com/exo-terra-ex-vista-120-xl-terraryum-120x60x60-c) |
 | Seramik ısıtıcı (CHE) 100 W, E27 | Işık vermez → ucuz on/off termostatla güvenle çalışır | 614,90 | [Hepsiburada](https://www.hepsiburada.com/canda-teraryum-surungen-seramik-isitici-lamba-kizilotesi-ampul-100w-e27-pm-HBC00000XK8ON) |
 | CHE için fişli, porselen duylu reflektör kubbe | Isıtıcıyı tel kapağın üstünde tutar | **Bulunamadı** — TODO(hardware) | |
 | Prize takılan problu termostat (on/off, 16 A) | **Asıl ısı kontrolü** (bağımsız donanım) | 889,90 | [Hepsiburada (Ketotek)](https://www.hepsiburada.com/ketotek-dijital-termostat-priz-termostatik-sicaklik-kontrol-fisi-220v-sonda-ile-icin-isitici-fan-sera-inkubator-surungen-pm-HBC0000I1LPPH) |
-| Akıllı priz (Sonoff S60, 16 A) | ESP32'nin ikinci kesici olarak ısıtıcıyı kesebilmesi | 603,58 | [Hepsiburada](https://www.hepsiburada.com/sonoff-s60-akilli-priz-pm-HBC00008TK7NB) |
-| Problu dijital termometre ×2 | Sistemden bağımsız kontrol (sıcak/serin taraf) | 2 × 389 | Hepsiburada (HTC-2) |
-| IR termometre | Zemin sıcaklığını elle kontrol | 629 | Hepsiburada (TP-IR101) |
-| Zemin (cocopeat / coco husk), 2 saklanma yeri, nemli saklanma yeri için yosun, su kabı, dal | Yaşam alanı | ≈ 2.800 | `decisions.md` araştırmaları |
+| Akıllı priz (Sonoff S60, 16 A) | ESP32'nin ikinci kesici olarak ısıtıcıyı kesebilmesi; yalnızca 3. aşamada | 603,58 | [Hepsiburada](https://www.hepsiburada.com/sonoff-s60-akilli-priz-pm-HBC00008TK7NB) |
+| Problu dijital termometre (1–2 adet) | Sistemden bağımsız kontrol | 389 / adet | Hepsiburada (HTC-2) |
+| IR termometre (isteğe bağlı) | Zemin sıcaklığını elle kontrol | 629 | Hepsiburada (TP-IR101) |
 
 Açık sorular:
 - TODO(hardware): ESP32'nin akıllı prizi nasıl keseceği. Sonoff S60'ın
