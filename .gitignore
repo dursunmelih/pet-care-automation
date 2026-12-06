@@ -1,0 +1,21 @@
+# secrets (WiFi passwords, API keys) - never commit
+.env
+secrets.*
+config/local*.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# runtime logs
+logs/
+*.log

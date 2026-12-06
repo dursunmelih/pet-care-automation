@@ -1,0 +1,13 @@
+[project]
+name = "petcare"
+version = "0.1.0"
+description = "Habitat automation for an exotic pet: temperature, humidity, feeding, filter"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
