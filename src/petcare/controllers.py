@@ -54,7 +54,7 @@ def reading_fault(reading: Reading | None, now: float, limits: RangeLimits, max_
     if now - reading.timestamp > max_age_s:
         return f"stale reading ({now - reading.timestamp:.0f}s old)"
     if not (limits.plausible_min <= reading.value <= limits.plausible_max):
-        return f"implausible value {reading.value}"
+        return f"implausible value {reading.value:.1f}"
     return None
 
 
@@ -85,9 +85,9 @@ class RangeController:
         value = reading.value
         if self.limits.hard_max is not None and value >= self.limits.hard_max:
             self._hysteresis.reset()
-            return Decision(False, [Alert(Level.CRITICAL, f"{self.name}_TOO_HIGH", f"{value} >= {self.limits.hard_max}", now)])
+            return Decision(False, [Alert(Level.CRITICAL, f"{self.name}_TOO_HIGH", f"{value:.1f} >= {self.limits.hard_max}", now)])
 
         alerts: list[Alert] = []
         if self.limits.hard_min is not None and value <= self.limits.hard_min:
-            alerts.append(Alert(Level.CRITICAL, f"{self.name}_TOO_LOW", f"{value} <= {self.limits.hard_min}", now))
+            alerts.append(Alert(Level.CRITICAL, f"{self.name}_TOO_LOW", f"{value:.1f} <= {self.limits.hard_min}", now))
         return Decision(self._hysteresis.update(value), alerts)
