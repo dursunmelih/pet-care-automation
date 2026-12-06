@@ -22,3 +22,45 @@ jobs:
       - run: python -m pytest -q
       - name: smoke-test the simulator
         run: python -m petcare simulate --hours 24
+
+  c-core:
+    # C99 port of the control core (c/). Python stays the reference.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash   # Git Bash on Windows; gcc there is MinGW-w64
+    steps:
+      - uses: actions/checkout@v4
+      - name: show compiler and pick make
+        run: |
+          gcc --version | head -n 1
+          if command -v make > /dev/null; then echo "MAKE=make" >> "$GITHUB_ENV"
+          else echo "MAKE=mingw32-make" >> "$GITHUB_ENV"; fi
+      - name: build and run the C tests
+        run: $MAKE -C c test
+      - name: smoke-test the C simulator
+        run: |
+          $MAKE -C c sim
+          ./c/build/petcare_sim simulate --hours 24
+          # a critical alert must end with exit code 1
+          code=0
+          ./c/build/petcare_sim simulate --hours 6 --fault temp_sensor_dead@1 || code=$?
+          test "$code" -eq 1
+      - name: public headers compile as C++
+        if: runner.os == 'Linux'
+        run: $MAKE -C c cxx-check
+
+  c-parity:
+    # Python and C simulators must print the same results and CSV logs.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: make -C c sim
+      - run: PYTHON=python bash c/tools/parity.sh
