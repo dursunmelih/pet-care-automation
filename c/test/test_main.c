@@ -25,6 +25,8 @@ int main(int argc, char **argv)
     run_feeding_tests();
     run_filter_monitor_tests();
     run_care_tests();
+    run_simulation_tests();
+    run_datalog_tests();
     failures = UNITY_END();
 
     if (failures == 0) {

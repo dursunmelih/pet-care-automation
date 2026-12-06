@@ -12,5 +12,7 @@ void run_controller_tests(void);
 void run_feeding_tests(void);
 void run_filter_monitor_tests(void);
 void run_care_tests(void);
+void run_simulation_tests(void);
+void run_datalog_tests(void);
 
 #endif
