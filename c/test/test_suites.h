@@ -9,5 +9,6 @@ extern const char *pc_test_tmp_dir;
 void run_fmt_tests(void);
 void run_config_tests(void);
 void run_controller_tests(void);
+void run_feeding_tests(void);
 
 #endif
