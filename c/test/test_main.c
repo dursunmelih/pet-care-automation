@@ -21,6 +21,7 @@ int main(int argc, char **argv)
     UNITY_BEGIN();
     run_fmt_tests();
     run_config_tests();
+    run_controller_tests();
     failures = UNITY_END();
 
     if (failures == 0) {
