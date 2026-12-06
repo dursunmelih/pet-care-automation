@@ -26,6 +26,7 @@ kararları Claude'a bıraktı (bkz. #10).
 | 13 | 2026-12-06 | Hayvan: **yılan**. Akvaryum değil terrarium olacak. | Kullanıcının seçimi | Kullanıcı | Geçerli |
 | 14 | 2026-12-06 | Yılan için **otomatik yemleme yok**; yemleme modülü besleme hatırlatıcısı ve kaydına dönüşecek. **Filtre izleme kapalı.** **En az iki sıcaklık ölçüm noktası** (sıcak ve serin taraf). | Yılanlar seyrek ve bütün avla (dondurulup çözdürülmüş) beslenir; terrariumda filtre yok; bakım kaynakları sıcaklık eğimi (gradient) ister | Claude, #13'ün sonucu | Geçerli. Kodda henüz uygulanmadı |
 | 15 | 2026-12-06 | C çekirdeği `main`'e alındı: `c/` klasörü, 58 test (Unity v2.6.1 repo'ya dahil edildi, CI internet gerektirmesin diye). Python sürümü **referans** olarak kalır; CI her push'ta iki simülatörün çıktısını byte byte karşılaştırır (`c/tools/parity.sh`). Python, C'ye özgü olmayan bir davranış değişikliğinde önce güncellenir. | Davranışın iki dilde aynı kaldığını otomatik kanıtlamak | Claude | Geçerli |
+| 16 | 2026-12-06 | Parça listesi ve seçim gerekçeleri Git'te (`docs/hardware.md`); fiyatlar orada yalnızca **tarihli fotoğraf**. Gerçek alımlar ve ödenen tutarlar Git dışında, alışveriş takip tablosunda. | Fiyatlar hızla eskir; harcama bilgisi repo public olursa açığa çıkmasın | Claude | Geçerli |
 
 ## Bekleyen kararlar (kullanıcıda)
 
@@ -34,7 +35,7 @@ kararları Claude'a bıraktı (bkz. #10).
 | Tür | **Corn snake** (*Pantherophis guttatus*) | CITES dışı; geniş nem toleransı; yetişkinde gece ısıtma çoğunlukla gerekmez. Ball python CITES App. II ve gece %80–100 nem ister. 15–25 yıllık ömür. |
 | Acil eşikler | Sıcak taraf hava > **35 °C** → kritik alarm + ısıtıcı kapalı; herhangi bir nokta < **18 °C** → kritik alarm | Corn snake için yayımlanmış bir sınır yok. Kaynaklardaki uç değerlerden türetildi (VCA, Merck). |
 | Yasal durum | Satın almadan önce DKMP İstanbul Şube Müdürlüğü'ne yazılı soru: corn snake için bulundurma belgesi gerekiyor mu? | Satıcıdan DKMP yaban hayvanı satış ruhsatı ve fatura istenecek |
-| Masa prototipi alımı | Direnc.net, 573,64 TL: ESP32-C3 Mini, SHT30, röle kartı, buzzer, breadboard, jumper kablolar | Röle kartı 220V'a bağlanmaz |
+| Masa prototipi alımı | Direnc.net, ≈ 753,58 TL: ESP32-C3 Mini, SHT30, 3× DS18B20, röle kartı, buzzer, breadboard, jumper kablolar (`docs/hardware.md`) | Röle kartı 220V'a bağlanmaz |
 | 220V güvenli kurulum | Masa testi bittikten sonra kararlaştırılacak | Aday: Sonoff THR316 + prizli yedek termostat. TL fiyatı doğrulanmadı. |
 | Terrarium ve ekipman | Fiyat araştırması sürüyor | |
 | Repo'nun public olması | README ve proje olgunlaşınca | |

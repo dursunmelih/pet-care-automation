@@ -102,6 +102,7 @@ Python reference implementation:
 | `src/petcare/app.py` | `CareController`: one control cycle across all parts |
 | `src/petcare/datalog.py` | CSV log of readings and actuator states |
 | `src/petcare/sim.py` | Simulated habitat, hardware and fault injection |
+| `docs/hardware.md` | Parts list: what, why, which stage; dated price snapshot |
 | `docs/decisions.md` | Decision log: what was decided, why, by whom; pending decisions |
 | `docs/design.md` | Design decisions and open questions |
 
