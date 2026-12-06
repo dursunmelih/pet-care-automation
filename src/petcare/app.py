@@ -35,27 +35,42 @@ class CareController:
         self.feeding = FeedingScheduler(config.feeding)
         self.filter = FilterMonitor(config.filter, config.sensor_max_age_s)
         self.tracker = AlertTracker()
+        self.status: dict = {}
 
     def tick(self, now_s: float, now_dt: datetime) -> list[Alert]:
         """Run one cycle. Returns alert events (raised, cleared, one-shot)."""
         active: list[Alert] = []
 
-        temp = self.temperature.step(self.hw.temp_sensor.read(), now_s)
+        temp_reading = self.hw.temp_sensor.read()
+        temp = self.temperature.step(temp_reading, now_s)
         self.hw.heater.set(temp.on)
         active += temp.alerts
 
-        hum = self.humidity.step(self.hw.humidity_sensor.read(), now_s)
+        hum_reading = self.hw.humidity_sensor.read()
+        hum = self.humidity.step(hum_reading, now_s)
         self.hw.mister.set(hum.on)
         active += hum.alerts
 
+        flow_reading = None
         if self.config.filter.enabled:
             self.hw.pump.set(True)
-            active += self.filter.step(self.hw.flow_sensor.read(), now_s, self.hw.pump.is_on)
+            flow_reading = self.hw.flow_sensor.read()
+            active += self.filter.step(flow_reading, now_s, self.hw.pump.is_on)
 
         portions, feed_events = self.feeding.step(now_dt, now_s)
         if portions:
             self.hw.feeder.dispense(portions)
 
+        events = self.tracker.update(active, now_s) + feed_events
+        self.status = {
+            "temp_c": temp_reading.value if temp_reading else None,
+            "humidity_pct": hum_reading.value if hum_reading else None,
+            "heater_on": self.hw.heater.is_on,
+            "mister_on": self.hw.mister.is_on,
+            "pump_on": self.hw.pump.is_on if self.hw.pump else None,
+            "flow_lph": flow_reading.value if flow_reading else None,
+            "active_alerts": sorted(self.tracker.active),
+        }
         # TODO(alerts): events are only returned to the caller today; send
         # critical ones to a person (phone notification, buzzer).
-        return self.tracker.update(active, now_s) + feed_events
+        return events

@@ -30,6 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     sim.add_argument("--hours", type=float, default=24.0)
     sim.add_argument("--fault", type=_parse_fault, action="append", default=[],
                      help=f"inject a fault, KIND@HOURS. Kinds: {', '.join(FAULTS)}")
+    sim.add_argument("--log", metavar="CSV", help="write one row per simulated minute to this CSV file")
     args = parser.parse_args(argv)
 
     try:
@@ -38,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"config error: {exc}", file=sys.stderr)
         return 2
 
-    result = run_simulation(config, args.hours, faults=args.fault)
+    result = run_simulation(config, args.hours, faults=args.fault, log_path=args.log)
 
     def clock(seconds: float) -> str:
         return (result.start + timedelta(seconds=seconds)).strftime("%d %H:%M")

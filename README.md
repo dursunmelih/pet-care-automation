@@ -43,6 +43,12 @@ python -m petcare simulate --hours 8 --fault temp_sensor_dead@2
 python -m petcare simulate --hours 8 --fault heater_stuck_on@2 --fault filter_clogged@5
 ```
 
+Save every simulated minute to a CSV file (opens in Excel):
+
+```bash
+python -m petcare simulate --hours 24 --log logs/sim.csv
+```
+
 Fault kinds: `temp_sensor_dead`, `humidity_sensor_dead`, `heater_stuck_on`,
 `filter_clogged`. The command exits with code 1 if a critical alert was raised.
 
@@ -56,6 +62,7 @@ Fault kinds: `temp_sensor_dead`, `humidity_sensor_dead`, `heater_stuck_on`,
 | `src/petcare/feeding.py` | Feeding schedule (never double-feeds) |
 | `src/petcare/filter_monitor.py` | Filter flow monitoring |
 | `src/petcare/app.py` | `CareController`: one control cycle across all parts |
+| `src/petcare/datalog.py` | CSV log of readings and actuator states |
 | `src/petcare/sim.py` | Simulated habitat, hardware and fault injection |
 | `docs/design.md` | Design decisions and open questions |
 

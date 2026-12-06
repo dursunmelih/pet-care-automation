@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from .alerts import Alert, Level
 from .app import CareController, Hardware
 from .config import Config
+from .datalog import CsvLogger
 from .hardware import Reading
 
 
@@ -108,7 +109,8 @@ class SimResult:
 
 def run_simulation(config: Config, hours: float, dt: float = 10.0,
                    start: datetime = datetime(2026, 1, 1, 8, 0),
-                   faults: list[Fault] | tuple[Fault, ...] = ()) -> SimResult:
+                   faults: list[Fault] | tuple[Fault, ...] = (),
+                   log_path: str | None = None, log_every_s: float = 60.0) -> SimResult:
     clock = Clock()
     habitat = HabitatModel()
     clogged = {"value": False}
@@ -129,6 +131,8 @@ def run_simulation(config: Config, hours: float, dt: float = 10.0,
     steps = int(hours * 3600 / dt)
     temp_ok = hum_ok = 0
     t_min = t_max = habitat.temp_c
+    logger = CsvLogger(log_path) if log_path else None
+    next_log = 0.0
 
     for _ in range(steps):
         while pending and pending[0].at_s <= clock.now:
@@ -142,7 +146,11 @@ def run_simulation(config: Config, hours: float, dt: float = 10.0,
             elif kind == "filter_clogged":
                 clogged["value"] = True
 
-        events += controller.tick(clock.now, start + timedelta(seconds=clock.now))
+        now_dt = start + timedelta(seconds=clock.now)
+        events += controller.tick(clock.now, now_dt)
+        if logger and clock.now >= next_log:
+            logger.write(now_dt, controller.status)
+            next_log += log_every_s
         habitat.step(dt, heater.is_on, mister.is_on)
         clock.now += dt
 
@@ -150,6 +158,9 @@ def run_simulation(config: Config, hours: float, dt: float = 10.0,
         t_min, t_max = min(t_min, t), max(t_max, t)
         temp_ok += config.temperature.target_low <= t <= config.temperature.target_high
         hum_ok += config.humidity.target_low <= habitat.humidity_pct <= config.humidity.target_high
+
+    if logger:
+        logger.close()
 
     return SimResult(
         start=start,
