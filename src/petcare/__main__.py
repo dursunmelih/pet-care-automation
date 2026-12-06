@@ -24,6 +24,7 @@ def _parse_fault(text: str) -> Fault:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="petcare")
     sub = parser.add_subparsers(dest="command", required=True)
+    # TODO(hardware): add a "run" command that drives the real hardware.
     sim = sub.add_parser("simulate", help="run the controller against a simulated habitat")
     sim.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     sim.add_argument("--hours", type=float, default=24.0)

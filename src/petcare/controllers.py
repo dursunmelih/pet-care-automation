@@ -12,6 +12,9 @@ Leaving a heater on blind can overheat the habitat; switching it off lets
 it drift toward room temperature while a human is alerted. Whether that is
 the right default for a specific species must be checked when the animal
 is chosen (see docs/design.md).
+
+TODO(species): confirm "heater off on sensor fault" is the safe default
+for the chosen animal and the room it lives in.
 """
 
 from __future__ import annotations

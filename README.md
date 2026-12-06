@@ -14,6 +14,18 @@ Software-only. The animal and the hardware are not chosen yet, so the control
 logic runs against a **simulator**. The values in `config/example.toml` are
 placeholders, not care advice.
 
+## Placeholders
+
+Everything that will change once a decision is made is tagged in the code:
+
+| Tag | Waits for |
+|---|---|
+| `TODO(species)` | the animal: care values, feeding, aquarium or terrarium |
+| `TODO(hardware)` | the hardware: sensor timing, flow limits, device layer |
+| `TODO(alerts)` | how alerts reach a person |
+
+List them all with `git grep -n "TODO("`.
+
 ## Quick start
 
 Requires Python 3.11+.

@@ -7,6 +7,9 @@ logic runs in tests, in simulation and on the device.
 
 from __future__ import annotations
 
+# TODO(hardware): add a module (e.g. hw_raspberrypi.py) that implements these
+# protocols for the real sensors, relays and feeder once they are chosen.
+
 from dataclasses import dataclass
 from typing import Protocol
 

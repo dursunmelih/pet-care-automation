@@ -21,6 +21,8 @@ class Clock:
     now: float = 0.0
 
 
+# TODO(hardware): constants below are invented; once a real enclosure exists,
+# measure how fast it heats and cools and calibrate them.
 @dataclass
 class HabitatModel:
     temp_c: float = 24.0

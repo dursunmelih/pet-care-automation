@@ -56,4 +56,6 @@ class CareController:
         if portions:
             self.hw.feeder.dispense(portions)
 
+        # TODO(alerts): events are only returned to the caller today; send
+        # critical ones to a person (phone notification, buzzer).
         return self.tracker.update(active, now_s) + feed_events
