@@ -2,6 +2,7 @@
 #
 #   make test    build and run the host tests (exit code != 0 on failure)
 #   make sim     build the host simulator: build/petcare_sim simulate --hours 24
+#   make cxx-check  check that the public headers compile as C++ (Arduino)
 #   make clean   remove the build folder
 #
 # Works with gcc + GNU make on Linux and with MinGW gcc on Windows
@@ -42,7 +43,7 @@ UNITY_OBJ := $(UNITY_SRC:%.c=$(BUILD)/%.o)
 TEST_BIN  := $(BUILD)/petcare_tests$(EXE)
 SIM_BIN   := $(BUILD)/petcare_sim$(EXE)
 
-.PHONY: all test sim clean
+.PHONY: all test sim cxx-check clean
 
 all: $(TEST_BIN) $(SIM_BIN)
 
@@ -66,6 +67,13 @@ $(BUILD)/test/%.o: ALL_CFLAGS += -Isrc -Isim -Iprofiles -Itest -Itest/vendor/uni
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(ALL_CFLAGS) -c -o $@ $<
+
+ifeq ($(origin CXX),default)
+CXX = g++
+endif
+
+cxx-check:
+	$(CXX) -std=c++11 -pedantic -Wall -Wextra -Werror -Iinclude -fsyntax-only test/cxx_headers_check.cpp
 
 clean:
 	rm -rf $(BUILD)
