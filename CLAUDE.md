@@ -4,11 +4,17 @@ Instructions for Claude Code sessions in this repository.
 
 ## Project
 
-Habitat automation for an exotic pet (temperature, humidity, feeding, aquarium
-filter). The animal and the hardware are NOT chosen yet. The control logic is
-hardware-independent and runs against a simulator (`src/petcare/sim.py`).
-Read `README.md`, `docs/design.md` and `docs/deployment.md` before changing
-behaviour.
+Habitat automation for a pet snake's terrarium (temperature gradient,
+humidity, feeding reminders) on an ESP32, core written in C. The control logic
+is hardware-independent and runs against a simulator.
+
+**Read `docs/decisions.md` first**: it lists every decision taken (with who
+took it) and the decisions still waiting for the user. Never act on a pending
+decision as if it were taken. When a new decision is made, add a row there in
+the same commit as the change it causes.
+
+Also read `README.md`, `docs/design.md` and `docs/deployment.md` before
+changing behaviour.
 
 ## Working with the user
 

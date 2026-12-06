@@ -64,6 +64,7 @@ Fault kinds: `temp_sensor_dead`, `humidity_sensor_dead`, `heater_stuck_on`,
 | `src/petcare/app.py` | `CareController`: one control cycle across all parts |
 | `src/petcare/datalog.py` | CSV log of readings and actuator states |
 | `src/petcare/sim.py` | Simulated habitat, hardware and fault injection |
+| `docs/decisions.md` | Decision log: what was decided, why, by whom; pending decisions |
 | `docs/design.md` | Design decisions and open questions |
 
 ## Roadmap
